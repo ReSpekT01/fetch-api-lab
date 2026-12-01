@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Отримання поточної погоди через OpenWeatherMap API та Fetch API">
+  <title>Погода — Fetch API</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="weather.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html">WebLab</a>
+      <nav aria-label="Головна навігація">
+        <a class="nav-link" href="index.html">Завдання 1</a>
+        <a class="nav-link active" href="weather.html">Завдання 2</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">Завдання 2</p>
+      <h1>Поточна погода</h1>
+      <p class="intro-text">Введіть назву міста та API-ключ OpenWeatherMap. Після натискання кнопки сторінка отримає дані з API й покаже температуру, вологість та швидкість вітру.</p>
+    </section>
+
+    <section class="panel weather-panel" aria-labelledby="weather-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">OpenWeatherMap API</p>
+          <h2 id="weather-title">Дізнатися погоду</h2>
+        </div>
+        <span class="weather-icon" aria-hidden="true">☀</span>
+      </div>
+
+      <form id="weather-form" class="weather-form">
+        <label for="city">Місто</label>
+        <input id="city" name="city" type="text" value="Kyiv" placeholder="Наприклад, Kyiv" required>
+        <label for="api-key">API-ключ OpenWeatherMap</label>
+        <input id="api-key" name="apiKey" type="password" placeholder="Вставте свій API-ключ" autocomplete="off" required>
+        <p class="field-hint">Ключ вводиться лише для запиту й не зберігається у файлах проєкту.</p>
+        <button class="action-link button-link" type="submit" id="weather-button">Отримати погоду</button>
+      </form>
+
+      <div id="weather-result" class="weather-result" aria-live="polite" aria-atomic="true">
+        <p class="result-placeholder">Результати запиту з’являться тут.</p>
+      </div>
+      <p id="weather-status" class="status-message" role="status">Для початку введіть API-ключ і натисніть кнопку.</p>
+    </section>
+
+    <section class="note-card">
+      <h2>Які дані використовуються</h2>
+      <p>Скрипт читає з JSON-відповіді поля <code>main.temp</code>, <code>main.humidity</code> та <code>wind.speed</code>. Температура відображається у градусах Цельсія, швидкість вітру — у м/с.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container">Лабораторна робота · Дані погоди надає OpenWeatherMap</div></footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Завантаження JSON-файлів за допомогою Fetch API">
+  <title>Лабораторна робота — Fetch API</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html">WebLab</a>
+      <nav aria-label="Головна навігація">
+        <a class="nav-link active" href="index.html">Завдання 1</a>
+        <a class="nav-link" href="weather.html">Завдання 2</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">Лабораторна робота</p>
+      <h1>Робота з даними за допомогою Fetch API</h1>
+      <p class="intro-text">На цій сторінці можна завантажити дані з двох текстових файлів у форматі JSON без перезавантаження сторінки.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="task-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Завдання 1</p>
+          <h2 id="task-title">Завантаження списків</h2>
+        </div>
+        <span class="status-dot" aria-hidden="true"></span>
+      </div>
+      <p class="muted">Оберіть, які дані потрібно показати. Результат з’явиться в жовтому блоці нижче.</p>
+      <div class="actions">
+        <a class="action-link" href="#result" data-file="1.txt">Мови</a>
+        <a class="action-link secondary" href="#result" data-file="2.txt">Студенти</a>
+      </div>
+      <div id="result" class="result-box" aria-live="polite" aria-atomic="true">
+        <p class="result-placeholder">Тут з’явиться вибраний список.</p>
+      </div>
+      <p id="load-status" class="status-message" role="status">Натисніть «Мови» або «Студенти», щоб завантажити дані.</p>
+    </section>
+
+    <section class="note-card">
+      <h2>Як це працює</h2>
+      <p>JavaScript надсилає запит <code>fetch()</code> до файлу <code>1.txt</code> або <code>2.txt</code>, перетворює отриману відповідь із JSON та створює список елементів у блоці на сторінці.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container">Лабораторна робота · HTML, CSS, JavaScript та Fetch API</div></footer>
+</body>
+</html>
